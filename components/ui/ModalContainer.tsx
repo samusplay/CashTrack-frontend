@@ -8,6 +8,7 @@ import EditExpenseForm from '../expenses/EditExpenseForm';
 
 //generamos el mapa componente para reutilizar el mismo modal
 const componentMap={
+  //mapa de componentes
     "AddExpense":AddExpenseForm,
     "EditExpense":EditExpenseForm,
     "DeleteExpense":DeleteExpenseForm
@@ -23,6 +24,25 @@ export default function ModalContainer() {
 
  //ojo viene como string 
   const show = showModal? true:false
+
+  // sirven para guardar y compartir el estado de la interfaz
+  //el get nos sirve para leer en la url
+  const addExpense=searchParams.get('addExpense')
+
+  //generamos una funcion para llamar al mapeo
+  //manjamos la logica con los componentes
+  const getComponentName=()=>{
+    if(addExpense)
+      return 'AddExpense'
+  }
+
+  //llega el addExpense
+  const componentName=getComponentName()
+  
+  //si hay algo en en el component name si no retornar null
+  //Va renderizando la logica
+  const ComponentToRender=componentName ? componentMap[componentName]:null
+  
 
   const closeModal = () => {
     const hideModal = new URLSearchParams(searchParams.toString())
@@ -60,7 +80,10 @@ export default function ModalContainer() {
                 leaveTo="opacity-0 scale-95"
               >
                 <DialogPanel className="w-full max-w-5xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
-                 
+                 {
+                  //si hay algo en ComponentRender lo mostramos si no es null
+                 ComponentToRender ?<ComponentToRender closeModal={closeModal}/>:null
+                 }
                 </DialogPanel>
               </TransitionChild>
             </div>

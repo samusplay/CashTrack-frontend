@@ -78,6 +78,12 @@ export const BudgetAPIResponseSchema = z.object({
         updatedAt: z.string()
 })
 export const passwordValidationSchema=z.string().min(1,{message:'Password no valiado'})
+
+export const DrafExpenseSchema=z.object({
+        name:z.string().min(1,{message:'El nombre del gasto es obligatorio'}),
+        amount:z.coerce.number().min(1,{message:'Cantidad no valida'})
+})
+
 //Convertimos es shcema a un arreglo
 export const  BudgetsAPIResponseSchema=z.array( BudgetAPIResponseSchema)
 
